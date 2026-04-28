@@ -12,10 +12,10 @@ public class ExerciseForm {
             .located(AppiumBy.xpath("//android.widget.EditText[1]"));
 
     public static final Target GRUPO_MUSCULAR_DROPDOWN = Target.the("dropdown grupo muscular")
-            .located(AppiumBy.xpath("//android.widget.EditText[@text='Pecho']/android.view.View[2]"));
+            .located(AppiumBy.xpath("//android.widget.Spinner[1]"));
 
     public static final Target TIPO_DROPDOW = Target.the("dropdown tipo")
-            .located(AppiumBy.xpath("//android.widget.EditText[@text='Fuerza']/android.view.View[2]"));
+            .located(AppiumBy.xpath("//android.widget.Spinner[2]"));
 
     public static final Target GUARDAR_BUTTON = Target.the("boton guardar")
             .located(AppiumBy.xpath("//android.widget.TextView[@text='Guardar']"));
@@ -30,6 +30,8 @@ public class ExerciseForm {
         return Target.the("ejercicio " + name + " en lista")
                 .located(AppiumBy.xpath("//android.widget.TextView[@text='" + name + "']"));
     }
+    public static final Target ELIMINAR_BUTTON = Target.the("boton eliminar")
+            .located(AppiumBy.xpath("//android.widget.TextView[@text='Eliminar']"));
 
 
 }

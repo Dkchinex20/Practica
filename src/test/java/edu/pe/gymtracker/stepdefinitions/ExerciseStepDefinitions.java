@@ -2,6 +2,8 @@ package edu.pe.gymtracker.stepdefinitions;
 
 import edu.pe.gymtracker.questions.ExerciseVisible;
 import edu.pe.gymtracker.tasks.AddExercise;
+import edu.pe.gymtracker.tasks.DeleteExercise;
+import edu.pe.gymtracker.tasks.EditExercise;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -12,6 +14,7 @@ import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import org.openqa.selenium.WebDriver;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 
 public class ExerciseStepDefinitions {
@@ -59,5 +62,35 @@ public class ExerciseStepDefinitions {
     @Then("deberia ver el ejercicio {string} en la lista")
     public void deberia_ver_el_ejercicio_en_la_lista(String nombre) {
         assertTrue(actor.asksFor(ExerciseVisible.named(nombre)));
+    }
+
+
+    @And("existe el ejercicio {string} en la lista")
+    public void existe_el_ejercicio_en_la_lista(String nombre) {
+        assertTrue(actor.asksFor(ExerciseVisible.named(nombre)));
+    }
+
+    @When("selecciona el ejercicio {string}")
+    public void selecciona_el_ejercicio(String nombre) {
+        this.nombre = nombre;
+    }
+
+    @And("cambia el nombre a {string}")
+    public void cambia_el_nombre_a(String nuevoNombre) {
+        actor.attemptsTo(
+                EditExercise.named(this.nombre).to(nuevoNombre)
+        );
+    }
+
+    @When("elimina el ejercicio {string}")
+    public void elimina_el_ejercicio(String nombre) {
+        actor.attemptsTo(
+                DeleteExercise.named(nombre)
+        );
+    }
+
+    @Then("no deberia ver el ejercicio {string} en la lista")
+    public void no_deberia_ver_el_ejercicio_en_la_lista(String nombre) {
+        assertFalse(actor.asksFor(ExerciseVisible.named(nombre)));
     }
 }
